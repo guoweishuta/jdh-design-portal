@@ -1,0 +1,68 @@
+export const skillTabs = ['全部', '视觉基础', '智能生成', '体验方法', '数据表达']
+
+export const designSkills = [
+  {
+    id: 'style-system',
+    category: '视觉基础',
+    title: '设计风格',
+    description: '从医疗科技、极简主义、Aurora UI、信息友好等方向快速建立界面风格基准。',
+    tags: ['风格', '视觉方向'],
+    accent: 'mint',
+  },
+  {
+    id: 'color-palette',
+    category: '视觉基础',
+    title: '色彩搭配',
+    description: '围绕品牌色、中性色、语义色与医疗场景可读性，生成可落地的配色建议。',
+    tags: ['色彩', '品牌一致性'],
+    accent: 'blue',
+  },
+  {
+    id: 'typography',
+    category: '视觉基础',
+    title: '排版',
+    description: '提供中文字体、字号、字重、行高、间距和复杂信息层级的排版参考。',
+    tags: ['字体', '层级'],
+    accent: 'amber',
+  },
+  {
+    id: 'component-pattern',
+    category: '智能生成',
+    title: '组件模式',
+    description: '沉淀 CTA、表单、卡片、导航、数据展示等常见组件模式与使用场景。',
+    tags: ['组件', '模式复用'],
+    accent: 'green',
+  },
+  {
+    id: 'gen-ui',
+    category: '智能生成',
+    title: '生成式 UI',
+    description: '基于业务 brief、页面目标和设计约束，生成可继续细化的界面结构方案。',
+    tags: ['AI', 'UI 生成'],
+    accent: 'cyan',
+  },
+  {
+    id: 'ux-guideline',
+    category: '体验方法',
+    title: '用户体验指南',
+    description: '覆盖表单、可用性、反馈、无障碍和动效，帮助团队统一体验判断标准。',
+    tags: ['UX', 'A11y'],
+    accent: 'violet',
+  },
+  {
+    id: 'research-synthesis',
+    category: '体验方法',
+    title: '洞察归纳',
+    description: '把访谈、埋点、问题反馈转译为清晰的用户目标、阻力与设计机会点。',
+    tags: ['研究', '归纳'],
+    accent: 'rose',
+  },
+  {
+    id: 'chart-selection',
+    category: '数据表达',
+    title: '图表类型',
+    description: '为趋势、对比、分布、构成、监测等场景匹配图表类型和信息密度。',
+    tags: ['图表', '数据可视化'],
+    accent: 'indigo',
+  },
+]

@@ -1,0 +1,88 @@
+:root {
+  --color-primary: #17CB8E;
+  --color-primary-hover: #10B77E;
+  --color-primary-strong: #0F8F66;
+  --color-primary-soft: rgba(23, 203, 142, 0.10);
+  --color-primary-tint: rgba(23, 203, 142, 0.06);
+  --color-accent-blue: #4E9BFF;
+  --color-accent-blue-soft: #F2F8FF;
+  --color-accent-orange: #FF7A1A;
+
+  --color-text-main: #101828;
+  --color-text-strong: #171A1F;
+  --color-text-secondary: #5F6B7A;
+  --color-text-muted: #8A95A3;
+  --color-text-subtle: #A4ACB8;
+
+  --color-bg-page: #FFFFFF;
+  --color-bg-canvas: #FAFAFA;
+  --color-bg-soft: #F7F9FA;
+  --color-bg-raised: #FFFFFF;
+  --color-bg-sidebar: #F1F4F7;
+  --color-bg-mint: #F2FFFA;
+  --color-border: #E5E7EB;
+  --color-border-strong: #D8DEE6;
+  --color-card: #FFFFFF;
+  --color-surface-blue: #F2F8FF;
+  --color-surface-warm: #FFF8ED;
+
+  --font-body: Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-md: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 32px;
+  --font-size-4xl: 40px;
+  --font-size-5xl: 52px;
+  --font-size-nav: var(--font-size-md);
+  --font-size-caption: var(--font-size-xs);
+  --font-size-meta: var(--font-size-sm);
+  --font-size-control: var(--font-size-md);
+  --font-size-body: var(--font-size-base);
+  --font-size-body-lg: var(--font-size-lg);
+  --font-size-card-title: var(--font-size-xl);
+  --font-size-section-title: clamp(30px, 2.6vw, 40px);
+  --font-size-page-title: clamp(42px, 4.2vw, 56px);
+  --line-tight: 1.12;
+  --line-title: 1.2;
+  --line-body: 1.68;
+
+  --radius-card: 16px;
+  --radius-card-large: 24px;
+  --radius-card-small: 12px;
+  --radius-button: 999px;
+  --radius-control: 10px;
+  --radius-tag: 999px;
+
+  --container-width: 1200px;
+  --layout-shell: 1240px;
+  --layout-content: 1120px;
+  --layout-doc: 1160px;
+  --layout-sidebar: 320px;
+  --page-gutter: 64px;
+  --page-top: 64px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 56px;
+  --space-10: 72px;
+  --grid-gap: var(--space-6);
+  --section-gap: var(--space-10);
+  --section-gap-sm: var(--space-9);
+  --section-y: var(--space-10);
+
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.018);
+  --shadow-card: 0 4px 14px rgba(16, 24, 40, 0.028);
+  --shadow-card-hover: 0 8px 22px rgba(16, 24, 40, 0.045);
+  --shadow-floating: 0 12px 32px rgba(16, 24, 40, 0.055);
+  --border-subtle: 1px solid rgba(16, 24, 40, 0.08);
+  --border-card: 1px solid var(--color-border);
+}

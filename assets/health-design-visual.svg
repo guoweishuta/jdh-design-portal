@@ -1,0 +1,44 @@
+<svg width="920" height="760" viewBox="0 0 920 760" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Health design visual</title>
+  <desc id="desc">An abstract health design interface with modules, data curves, medical symbols, and collaboration cards.</desc>
+  <rect width="920" height="760" rx="42" fill="url(#bg)"/>
+  <path d="M90 110H830M90 190H830M90 270H830M90 350H830M90 430H830M90 510H830M90 590H830M170 70V690M250 70V690M330 70V690M410 70V690M490 70V690M570 70V690M650 70V690M730 70V690" stroke="#D5EBF0" stroke-width="1"/>
+  <circle cx="720" cy="162" r="116" fill="#DFF8EF"/>
+  <circle cx="217" cy="588" r="136" fill="#E4F5FF"/>
+  <path d="M154 462C202 398 254 385 314 423C369 458 416 460 466 415C526 361 586 363 653 420C700 460 741 462 796 414" stroke="#11A978" stroke-width="14" stroke-linecap="round"/>
+  <path d="M154 462C202 398 254 385 314 423C369 458 416 460 466 415C526 361 586 363 653 420C700 460 741 462 796 414" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  <rect x="126" y="110" width="356" height="230" rx="28" fill="white" stroke="#C8E3EA" stroke-width="2"/>
+  <rect x="160" y="146" width="124" height="18" rx="9" fill="#1877B8"/>
+  <rect x="160" y="188" width="244" height="14" rx="7" fill="#D8E9EF"/>
+  <rect x="160" y="220" width="192" height="14" rx="7" fill="#D8E9EF"/>
+  <rect x="160" y="266" width="86" height="48" rx="14" fill="#EAF8F3"/>
+  <rect x="266" y="266" width="86" height="48" rx="14" fill="#EEF7FC"/>
+  <rect x="372" y="266" width="64" height="48" rx="14" fill="#FFF0EF"/>
+  <path d="M334 132V176M312 154H356" stroke="#11A978" stroke-width="12" stroke-linecap="round"/>
+  <rect x="520" y="180" width="230" height="306" rx="30" fill="white" stroke="#C8E3EA" stroke-width="2"/>
+  <rect x="552" y="214" width="70" height="70" rx="20" fill="#EAF8F3"/>
+  <path d="M587 234V264M572 249H602" stroke="#11A978" stroke-width="8" stroke-linecap="round"/>
+  <rect x="552" y="318" width="166" height="14" rx="7" fill="#CFE4EC"/>
+  <rect x="552" y="352" width="128" height="14" rx="7" fill="#E0EEF3"/>
+  <rect x="552" y="398" width="82" height="34" rx="17" fill="#1877B8"/>
+  <rect x="648" y="398" width="72" height="34" rx="17" fill="#E7F3F8"/>
+  <rect x="228" y="388" width="230" height="160" rx="28" fill="white" stroke="#C8E3EA" stroke-width="2"/>
+  <rect x="262" y="424" width="142" height="16" rx="8" fill="#11A978"/>
+  <path d="M268 493L302 470L338 492L376 452L422 506" stroke="#1877B8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="608" y="516" width="166" height="96" rx="24" fill="#EAF8F3" stroke="#BFE6DA" stroke-width="2"/>
+  <circle cx="644" cy="564" r="18" fill="#11A978"/>
+  <rect x="674" y="548" width="72" height="12" rx="6" fill="#8EDDCB"/>
+  <rect x="674" y="574" width="48" height="12" rx="6" fill="#BCEADF"/>
+  <rect x="126" y="580" width="90" height="90" rx="26" fill="white" stroke="#C8E3EA" stroke-width="2"/>
+  <path d="M171 610V640M156 625H186" stroke="#E1251B" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="744" cy="136" r="12" fill="#E1251B"/>
+  <circle cx="206" cy="104" r="10" fill="#11A978"/>
+  <circle cx="812" cy="524" r="8" fill="#1877B8"/>
+  <defs>
+    <linearGradient id="bg" x1="124" y1="61" x2="823" y2="704" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FCFD"/>
+      <stop offset="0.55" stop-color="#EEF9F6"/>
+      <stop offset="1" stop-color="#EAF5FB"/>
+    </linearGradient>
+  </defs>
+</svg>

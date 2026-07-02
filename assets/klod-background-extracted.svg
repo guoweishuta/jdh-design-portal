@@ -1,0 +1,46 @@
+<svg width="1600" height="1200" viewBox="0 0 1600 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="pageWash" x1="0" y1="0" x2="1600" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ECFBEA"/>
+      <stop offset="0.42" stop-color="#FAFEFA"/>
+      <stop offset="0.68" stop-color="#F7FEFD"/>
+      <stop offset="1" stop-color="#E5F7F3"/>
+    </linearGradient>
+    <radialGradient id="leftGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(550 502) rotate(26) scale(360 265)">
+      <stop offset="0" stop-color="#7AEF70" stop-opacity="0.76"/>
+      <stop offset="0.58" stop-color="#AAFAA1" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#EFFFF0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(962 688) rotate(16) scale(472 230)">
+      <stop offset="0" stop-color="#6FEBD9" stop-opacity="0.72"/>
+      <stop offset="0.62" stop-color="#B6F7EC" stop-opacity="0.46"/>
+      <stop offset="1" stop-color="#F8FFFD" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bottomMist" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(823 860) rotate(8) scale(596 292)">
+      <stop offset="0" stop-color="#EAFCEB" stop-opacity="0.86"/>
+      <stop offset="0.54" stop-color="#EEFFF7" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softBlur" x="132" y="125" width="1328" height="884" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="largeBlur" x="96" y="114" width="1430" height="1012" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="50"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1200" fill="url(#pageWash)"/>
+  <rect x="80" y="80" width="1440" height="1120" rx="20" fill="#FFFFFF"/>
+
+  <g filter="url(#largeBlur)" opacity="0.92">
+    <path d="M289 360C347 284 485 247 648 222C816 196 1010 221 1115 302C1215 378 1191 506 1305 575C1401 633 1442 700 1382 785C1311 886 1082 875 911 842C774 816 725 758 621 718C485 666 334 684 270 584C226 515 232 435 289 360Z" fill="url(#leftGlow)"/>
+  </g>
+
+  <g filter="url(#softBlur)" opacity="0.86">
+    <path d="M478 404C602 373 750 383 862 437C970 489 1009 589 1132 630C1241 666 1376 645 1416 738C1460 840 1354 918 1195 932C1043 945 946 882 818 842C696 804 553 832 473 755C392 678 343 604 361 519C373 461 411 421 478 404Z" fill="url(#cyanGlow)"/>
+  </g>
+
+  <g filter="url(#softBlur)" opacity="0.82">
+    <path d="M300 722C390 621 565 608 731 646C898 684 933 792 1062 832C1191 871 1312 839 1384 920C1446 991 1358 1092 1210 1117C1060 1143 949 1065 808 1045C670 1025 551 1088 421 1048C282 1004 209 824 300 722Z" fill="url(#bottomMist)"/>
+  </g>
+</svg>
