@@ -1,10 +1,20 @@
+export const genUIIntro = {
+  kicker: '01 · Gen UI 简介',
+  titlePrefix: 'JDH',
+  titleStrong: 'Generative UI',
+  subtitle: '用自然语言驱动界面生成，让页面搭建从需求描述开始。',
+  description: '通过自然语言，快速生成符合 JDH Design 规范、可交互、可落地的页面设计。',
+  downloadUrl: 'http://xingyun.jd.com/codingRoot/jdh-ai-design/gen-ui/',
+  manualUrl: 'https://joyspace.jd.com/pages/p0fkclfbwrjgdRxfpr5e',
+}
+
 export const genUIStats = [
-  { value: 57, label: 'UI样式', icon: 'layers' },
-  { value: 95, label: '色彩搭配', icon: 'palette' },
-  { value: 56, label: '字体搭配', icon: 'type' },
-  { value: 8, label: '技术栈', icon: 'box' },
-  { value: 24, label: '图表类型', icon: 'bar-chart' },
-  { value: 29, label: '着陆模式', icon: 'grid' },
+  { value: '42个', label: '设计组件', icon: 'components' },
+  { value: '23个', label: '通用页面 Skills', icon: 'pages' },
+  { value: '5个', label: '设计技能 Skills', icon: 'skill' },
+  { value: '349个', label: '素材资产', icon: 'assets' },
+  { value: '3个', label: '调研 Skills', icon: 'research', meta: '待上线' },
+  { value: '3个', label: '质检 Skills', icon: 'quality' },
 ]
 
 export const genUIWorkflow = [

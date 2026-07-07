@@ -13,6 +13,7 @@ export type DocNavGroup = {
     href?: string
     active?: boolean
     external?: boolean
+    type?: 'link' | 'label'
   }[]
 }
 
@@ -37,17 +38,23 @@ function DocShellGroup({ group }: { group: DocNavGroup }) {
         <ChevronDown size={16} />
       </button>
       <div className="guidelines-nav-items" hidden={!open}>
-        {group.items.map((item) => (
-          <a
-            className={item.active ? 'active' : undefined}
-            href={item.href ?? '#doc-body'}
-            key={`${group.title}-${item.label}`}
-            rel={item.external ? 'noreferrer' : undefined}
-            target={item.external ? '_blank' : undefined}
-          >
-            {item.label}
-          </a>
-        ))}
+        {group.items.map((item) =>
+          item.type === 'label' ? (
+            <span className="guidelines-nav-label" key={`${group.title}-${item.label}`}>
+              {item.label}
+            </span>
+          ) : (
+            <a
+              className={item.active ? 'active' : undefined}
+              href={item.href ?? '#doc-body'}
+              key={`${group.title}-${item.label}`}
+              rel={item.external ? 'noreferrer' : undefined}
+              target={item.external ? '_blank' : undefined}
+            >
+              {item.label}
+            </a>
+          ),
+        )}
       </div>
     </section>
   )
@@ -109,13 +116,13 @@ export function DocShell({
       </aside>
 
       <section className="guidelines-doc-workspace">
-        <header className="guidelines-doc-topbar">
-          {primaryAction ? (
+        {primaryAction ? (
+          <header className="guidelines-doc-topbar">
             <a className="guidelines-doc-link" href={primaryAction.href} rel="noreferrer" target="_blank">
               {primaryAction.label} <ExternalLink size={15} />
             </a>
-          ) : null}
-        </header>
+          </header>
+        ) : null}
 
         {children}
       </section>

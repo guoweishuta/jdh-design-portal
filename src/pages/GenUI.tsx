@@ -1,14 +1,13 @@
-import { BarChart3, Box, Brush, Grid3X3, MessageCircle, Palette, Type } from 'lucide-react'
-import { Button } from '../components/Button'
-import { genUIFaqs, genUIStats } from '../data/genui'
+import { BookOpen, Boxes, Component, Download, FileStack, ShieldCheck, Sparkles, WandSparkles } from 'lucide-react'
+import { genUIFaqs, genUIIntro, genUIStats } from '../data/genui'
 
 const genStatIcons = {
-  layers: Brush,
-  palette: Palette,
-  type: Type,
-  box: Box,
-  'bar-chart': BarChart3,
-  grid: Grid3X3,
+  components: Component,
+  pages: FileStack,
+  skill: WandSparkles,
+  assets: Boxes,
+  research: Sparkles,
+  quality: ShieldCheck,
 }
 
 const workflowPanels = [
@@ -127,28 +126,51 @@ const workflowPanels = [
 export function GenUI() {
   return (
     <>
-      <section className="home-shell gen-ui-block gen-ui-page-hero">
-        <div className="center-heading gen-ui-heading">
-          <h2>
-            <span>UI UX Pro Max</span>
-            <strong>设计智能</strong>
-          </h2>
-          <p>可搜索的 UI 样式、配色方案、字体搭配、图表类型和用户体验指南数据库。借助人工智能驱动的设计建议，构建美观的界面。</p>
-          <div className="actions-row gen-ui-actions">
-            <Button href="#workflow">工作原理</Button>
-            <Button href="#faq" variant="secondary">
-              查看演示
-            </Button>
+      <section className="home-shell gen-ui-block gen-ui-page-hero gen-ui-intro-mapped">
+        <div className="gen-ui-intro-layout">
+          <div className="center-heading gen-ui-heading gen-ui-intro-copy">
+            <span className="gen-ui-kicker">{genUIIntro.kicker}</span>
+            <h2>
+              <span>{genUIIntro.titlePrefix}</span>
+              <strong>{genUIIntro.titleStrong}</strong>
+            </h2>
+            <p className="gen-ui-subtitle">{genUIIntro.subtitle}</p>
+            <p>{genUIIntro.description}</p>
+            <div className="actions-row gen-ui-actions">
+              <a className="button primary" href={genUIIntro.downloadUrl} rel="noreferrer" target="_blank">
+                <Download size={17} /> 立即下载
+              </a>
+              <a className="button secondary" href={genUIIntro.manualUrl} rel="noreferrer" target="_blank">
+                <BookOpen size={17} /> 使用手册
+              </a>
+            </div>
+          </div>
+          <div className="gen-ui-intro-visual" aria-hidden="true">
+            <div className="gen-ui-orbit one" />
+            <div className="gen-ui-orbit two" />
+            <div className="gen-ui-visual-card main">
+              <span>Prompt</span>
+              <strong>自然语言生成页面</strong>
+              <i />
+            </div>
+            <div className="gen-ui-visual-card sub">
+              <span>JDH Design</span>
+              <strong>规范校准 · 组件匹配</strong>
+            </div>
+            <div className="gen-ui-visual-card mini">
+              <Sparkles size={18} /> Ready to build
+            </div>
           </div>
         </div>
         <div className="stats-grid compact-stats gen-ui-stats">
           {genUIStats.map((stat) => {
             const Icon = genStatIcons[stat.icon as keyof typeof genStatIcons]
             return (
-              <article className="card stat-card" key={stat.label}>
+              <article className={stat.meta ? 'card stat-card is-upcoming' : 'card stat-card'} key={stat.label}>
                 <Icon size={26} />
                 <strong>{stat.value}</strong>
                 <span>{stat.label}</span>
+                {'meta' in stat && stat.meta ? <em>{stat.meta}</em> : null}
               </article>
             )
           })}
@@ -192,26 +214,6 @@ export function GenUI() {
                   <i aria-hidden="true">+</i>
                 </summary>
                 <p>{faq.answer}</p>
-                {index === 0 ? (
-                  <div className="gen-faq-community">
-                    <div className="gen-faq-qr" aria-label="设计支持群二维码占位">
-                      <span />
-                    </div>
-                    <div className="gen-faq-community-copy">
-                      <span className="gen-faq-community-kicker">
-                        <MessageCircle size={16} /> 设计问题支持群
-                      </span>
-                      <h3>扫码加入 Gen UI 体验群</h3>
-                      <p>遇到页面结构、组件选择、视觉风格、文案表达等问题，可以在群里发需求截图或页面链接，我们会一起帮你拆解并给出调整建议。</p>
-                      <div className="gen-faq-community-tags">
-                        <span>页面诊断</span>
-                        <span>组件建议</span>
-                        <span>Prompt 优化</span>
-                        <span>设计规范对齐</span>
-                      </div>
-                    </div>
-                  </div>
-                ) : null}
               </details>
             ))}
           </div>

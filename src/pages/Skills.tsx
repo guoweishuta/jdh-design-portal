@@ -19,11 +19,10 @@ export function Skills() {
           <em>技能</em>
         </div>
         <h1>
-          {designSkills.length} 个 JDH 设计技能<span>.</span>
+          {designSkills.length}个 JDH 设计skill<span>.</span>
         </h1>
         <p>
-          agent 在任务中加载的技能：风格、配色、排版、组件、生成式 UI、体验指南和数据表达。每个技能都像一份简报，
-          负责把输入转成可复用的设计判断。
+          展示团队可复用的设计技能，按营销设计、用户调研、体验分析分类承载 Skill 名称、简介、标签与 JoySpace 详情。
         </p>
       </section>
 
@@ -45,7 +44,7 @@ export function Skills() {
 
         <div className="skills-list">
           {filteredSkills.map((skill, index) => (
-            <article className="skills-row" key={skill.id}>
+            <a className="skills-row" href={`/skills/${skill.id}`} key={skill.id}>
               <span className="skills-index">{String(index + 1).padStart(3, '0')}</span>
               <div className={`skills-thumb ${skill.accent}`}>
                 <img src="/assets/jdh-hero-visual.jpg" alt="" />
@@ -55,17 +54,15 @@ export function Skills() {
                 <p>{skill.description}</p>
               </div>
               <div className="skills-row-meta">
-                <div className="skills-chip-row">
-                  <span>{skill.category}</span>
-                  {skill.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
-                </div>
-                <a aria-label={`查看 ${skill.title}`} href="#">
-                  <ArrowRight size={22} />
-                </a>
+                <span aria-label={`下载 ${skill.title}`} className="skills-download-entry">
+                  下载
+                </span>
+                <span aria-label={`查看 ${skill.title} 详情`} className="skills-detail-entry">
+                  查看详情
+                  <ArrowRight size={18} strokeWidth={2.2} />
+                </span>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </section>

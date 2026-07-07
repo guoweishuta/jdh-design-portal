@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>JDH Design Portal 项目工作梳理</title>
+<style>
+:root { color-scheme: light; --text:#202124; --muted:#62656b; --line:#e5e7eb; --soft:#f7f8fa; --green:#0f9f7a; }
+* { box-sizing: border-box; }
+body { margin:0; background:#f5f7f9; color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif; }
+.page { max-width: 1120px; margin: 0 auto; padding: 48px 40px 80px; }
+.doc { background:#fff; border:1px solid #e8eaed; border-radius:24px; padding: 52px 64px; box-shadow:0 24px 70px rgba(15,23,42,.08); }
+h1 { margin:0 0 26px; font-size:42px; line-height:1.15; letter-spacing:-.04em; }
+h2 { margin:48px 0 18px; padding-top:8px; font-size:28px; line-height:1.28; letter-spacing:-.02em; border-top:1px solid var(--line); }
+h3 { margin:34px 0 14px; font-size:22px; line-height:1.35; }
+h4 { margin:28px 0 12px; font-size:18px; }
+p { margin:10px 0; color:var(--muted); font-size:16px; line-height:1.82; }
+strong { color:#111827; font-weight:700; }
+ul { margin: 10px 0 18px 22px; padding:0; color:var(--muted); line-height:1.8; }
+li { margin:4px 0; }
+hr { border:0; border-top:1px solid var(--line); margin:36px 0; }
+blockquote { margin:18px 0; padding:18px 22px; border-left:4px solid var(--green); background:#f2fbf8; border-radius:12px; color:#25443a; line-height:1.75; }
+.table-wrap { width:100%; overflow:auto; margin:18px 0 30px; border:1px solid var(--line); border-radius:16px; }
+table { width:100%; border-collapse:collapse; min-width:760px; font-size:14px; }
+th { background:#f7faf9; color:#17201d; text-align:left; font-weight:700; }
+th,td { padding:14px 16px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.65; }
+td { color:#555b62; }
+tr:last-child td { border-bottom:0; }
+code { padding:2px 6px; border-radius:6px; background:#f1f5f9; color:#0f766e; }
+.number-line { color:#333; }
+.topbar { position: sticky; top:0; z-index:2; backdrop-filter: blur(14px); background:rgba(245,247,249,.82); border-bottom:1px solid rgba(229,231,235,.8); }
+.topbar-inner { max-width:1120px; margin:0 auto; padding:14px 40px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.badge { display:inline-flex; align-items:center; gap:8px; color:#0f766e; font-weight:700; font-size:14px; }
+.badge::before { content:''; width:9px; height:9px; border-radius:50%; background:#14b88a; box-shadow:0 0 0 6px rgba(20,184,138,.12); }
+.path { color:#8a9099; font-size:13px; }
+@media (max-width: 760px) { .page{padding:24px 16px 60px} .doc{padding:32px 22px;border-radius:18px} h1{font-size:32px} h2{font-size:24px} .topbar-inner{padding:12px 16px} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><span class="badge">Markdown 预览</span><span class="path">PROJECT_WORK_BREAKDOWN.md</span></div></div>
+<main class="page"><article class="doc"><h1>JDH Design Portal 项目工作梳理</h1>
+<h2>1. 项目背景</h2>
+<p>JDH Design Portal 不是一个单纯的静态官网搭建项目，而是一个面向京东健康设计团队的设计能力门户。它需要把团队现有的设计能力、Gen UI 能力、组件库、设计规范、设计 Skill、用户洞察等资源统一整合到一个入口中，方便团队内部查看、复用和沉淀。</p>
+<p>当前项目已经进入快速搭建阶段，但涉及的内容、视觉、资源、链接、权限和页面实现较多，如果全部由单人承接，后续会存在较高的延期、返工和责任不清风险。</p>
+<p>因此需要对项目工作进行拆解，明确各模块责任人、交付内容、优先级和确认机制。</p>
+<hr>
+<h2>2. 项目目标</h2>
+<h3>核心目标</h3>
+<p>搭建一个 JDH Design 设计能力门户网站，统一承载团队设计资源和能力入口。</p>
+<h3>阶段目标</h3>
+<p>一期优先完成：</p>
+<p class="number-line">1. 首页整体入口</p>
+<p class="number-line">2. Gen UI 能力介绍页</p>
+<p class="number-line">3. 设计 Skill 页面</p>
+<p class="number-line">4. 设计规范页面</p>
+<p class="number-line">5. 组件库页面</p>
+<p class="number-line">6. 用户洞察入口占位或基础展示</p>
+<h3>价值</h3>
+<ul>
+<li>统一团队设计资产入口</li>
+<li>降低设计资源查找成本</li>
+<li>沉淀 Gen UI、Skill、组件库、规范等能力</li>
+<li>方便对外/对上展示团队设计能力建设成果</li>
+<li>为后续自动化、平台化、内容治理打基础</li>
+</ul>
+<hr>
+<h2>3. 当前项目不是单一工作，而是多类工作叠加</h2>
+<p>目前项目实际包含以下几类工作：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>工作类型</th><th>说明</th><th>风险</th></tr></thead><tbody>
+<tr><td>信息架构</td><td>梳理页面结构、导航层级、一级/二级/三级页面关系</td><td>如果结构不清，后期页面会不断返工</td></tr>
+<tr><td>内容治理</td><td>收集团队已有文档、表格、组件、贴图、链接、说明文案</td><td>内容缺失会导致页面无法完整上线</td></tr>
+<tr><td>视觉设计</td><td>首页、Gen UI、模块卡片、主视觉、icon、排版风格</td><td>如果多人设计但无统一风格，会出现割裂</td></tr>
+<tr><td>前端实现</td><td>页面搭建、路由、样式、交互、iframe 透传、适配</td><td>单人实现压力大，且容易被持续追加需求</td></tr>
+<tr><td>资源整合</td><td>JoySpace、组件库、图片、下载包、二维码、内网链接</td><td>链接权限和资源可访问性存在不确定性</td></tr>
+<tr><td>权限验证</td><td>JoySpace 文档是否能被 iframe 或扫码访问</td><td>权限问题不应由前端单人兜底</td></tr>
+<tr><td>上线验收</td><td>各模块内容准确性、视觉确认、链接可用性</td><td>如果没有负责人确认，容易产生责任不清</td></tr>
+</tbody></table></div>
+<hr>
+<h2>4. 页面模块拆解</h2>
+<h3>4.1 首页</h3>
+<h4>页面作用</h4>
+<p>作为整个 JDH Design Portal 的总入口，负责建立第一印象，并引导用户进入 Gen UI、Skill、设计规范、组件库、用户洞察等模块。</p>
+<h4>主要内容</h4>
+<ul>
+<li>首屏 Hero</li>
+<li>JDH Design 品牌表达</li>
+<li>Gen UI 模块入口</li>
+<li>设计 Skill 模块入口</li>
+<li>设计规范模块入口</li>
+<li>组件库模块入口</li>
+<li>用户洞察模块入口</li>
+</ul>
+<h4>需要完成的工作</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>工作</th><th>负责人建议</th><th>说明</th></tr></thead><tbody>
+<tr><td>首页视觉方向</td><td>视觉同学 A</td><td>主视觉、标题排版、模块节奏、整体风格</td></tr>
+<tr><td>首页内容确认</td><td>项目负责人/内容负责人</td><td>首页文案、模块名称、入口优先级</td></tr>
+<tr><td>前端落地</td><td>郭伟 + Codex</td><td>根据确认后的视觉稿调整页面</td></tr>
+<tr><td>最终验收</td><td>老板/项目负责人</td><td>确认首页视觉和信息表达</td></tr>
+</tbody></table></div>
+<h4>当前风险</h4>
+<ul>
+<li>首页是老板第一眼看到的页面，视觉要求高</li>
+<li>如果视觉方向频繁变动，会造成多轮返工</li>
+<li>需要先统一视觉方向，再进入细节调整</li>
+</ul>
+<hr>
+<h3>4.2 Gen UI 页面</h3>
+<h4>页面作用</h4>
+<p>展示 JDH Generative UI 的能力、使用方式、能力数据、工作原理和使用手册入口。</p>
+<h4>主要内容</h4>
+<ul>
+<li>Gen UI 简介</li>
+<li>主标题：JDH Generative UI</li>
+<li>副标题：通过自然语言，快速生成符合 JDH Design 规范、可交互、可落地的页面设计</li>
+<li>下载入口</li>
+<li>使用手册入口</li>
+<li>能力数据卡片</li>
+<li>工作原理</li>
+<li>反馈群/二维码区域</li>
+</ul>
+<h4>需要完成的工作</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>工作</th><th>负责人建议</th><th>说明</th></tr></thead><tbody>
+<tr><td>Gen UI 内容确认</td><td>Gen UI 负责人</td><td>标题、副标题、下载包、使用手册、能力数据</td></tr>
+<tr><td>Gen UI 视觉设计</td><td>视觉同学 B</td><td>首屏、能力卡片、工作原理、二维码区域</td></tr>
+<tr><td>使用手册链接确认</td><td>Gen UI 负责人</td><td>确认 JoySpace 文档链接是否可访问</td></tr>
+<tr><td>前端落地</td><td>郭伟 + Codex</td><td>页面结构、样式、跳转和文档透传</td></tr>
+<tr><td>最终验收</td><td>Gen UI 负责人/老板</td><td>确认内容和视觉表达</td></tr>
+</tbody></table></div>
+<h4>当前风险</h4>
+<ul>
+<li>Gen UI 页面既像产品介绍页，又像能力入口页，视觉定位容易跑偏</li>
+<li>内容来自 JoySpace 文档，需要持续确认更新</li>
+<li>下载包、使用手册、二维码等资源需要明确负责人维护</li>
+</ul>
+<hr>
+<h3>4.3 设计 Skill 页面</h3>
+<h4>页面作用</h4>
+<p>展示团队可复用的设计 Skill，并通过三级页面或外链进入对应 JoySpace 原文档。</p>
+<h4>当前已映射内容</h4>
+<p>来自 JoySpace 文档的 Skill 列表结构：</p>
+<ul>
+<li>营销设计</li>
+<li>营销下载页设计SKill</li>
+<li>IP延展设计SKill</li>
+<li>Banner设计SKill</li>
+<li>头图设计SKill</li>
+<li>营销弹窗SKill</li>
+<li>用户调研</li>
+<li>社媒内容研究Skill</li>
+<li>科室诊疗调研Skill</li>
+<li>体验分析</li>
+<li>竞品体验分析Skill</li>
+<li>体验走查SKill（安卓手机）</li>
+</ul>
+<h4>需要完成的工作</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>工作</th><th>负责人建议</th><th>说明</th></tr></thead><tbody>
+<tr><td>Skill 清单确认</td><td>Skill 内容负责人</td><td>分类、名称、简介、维护人是否准确</td></tr>
+<tr><td>Skill 简介补全</td><td>各 Skill 维护人</td><td>每个 Skill 需要简短说明</td></tr>
+<tr><td>JoySpace 链接补全</td><td>各 Skill 维护人</td><td>对应原文档链接</td></tr>
+<tr><td>Skill 配图补全</td><td>视觉/Skill 维护人</td><td>可选，作为卡片头图或占位图</td></tr>
+<tr><td>前端落地</td><td>郭伟 + Codex</td><td>列表、筛选、三级页面、文档透传</td></tr>
+</tbody></table></div>
+<h4>当前风险</h4>
+<ul>
+<li>目前很多 Skill 的链接和配图仍为空</li>
+<li>如果没有维护人确认，内容准确性无法保证</li>
+<li>三级页面不建议本地二次加工文档内容，优先透传 JoySpace 原文档</li>
+</ul>
+<hr>
+<h3>4.4 设计规范页面</h3>
+<h4>页面作用</h4>
+<p>作为设计规范入口，左侧为规范导航，右侧直接透传 JoySpace 原文档内容。</p>
+<h4>主要内容</h4>
+<ul>
+<li>规范分类</li>
+<li>规范名称</li>
+<li>JoySpace 原文档链接</li>
+<li>查看原链接入口</li>
+<li>iframe 文档展示</li>
+</ul>
+<h4>需要完成的工作</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>工作</th><th>负责人建议</th><th>说明</th></tr></thead><tbody>
+<tr><td>规范清单确认</td><td>设计规范负责人</td><td>一级分类、二级分类、规范名称</td></tr>
+<tr><td>JoySpace 链接确认</td><td>设计规范负责人</td><td>确保链接正确且有权限</td></tr>
+<tr><td>权限验证</td><td>文档负责人</td><td>扫码/登录后是否能正常查看</td></tr>
+<tr><td>前端落地</td><td>郭伟 + Codex</td><td>左侧导航、右侧文档透传、原链接入口</td></tr>
+</tbody></table></div>
+<h4>当前风险</h4>
+<ul>
+<li>JoySpace 文档存在权限限制</li>
+<li>iframe 内登录可能受浏览器策略影响</li>
+<li>前端只能提供入口和透传，不能替代文档权限配置</li>
+</ul>
+<hr>
+<h3>4.5 组件库页面</h3>
+<h4>页面作用</h4>
+<p>作为 JDH 组件资源入口，左侧展示组件分类和组件名称，右侧展示对应组件库页面或未代码化贴图。</p>
+<h4>主要内容</h4>
+<ul>
+<li>一级分类</li>
+<li>二级分类/定位标签</li>
+<li>组件名称</li>
+<li>是否已代码化</li>
+<li>JDH 组件库链接</li>
+<li>未代码化贴图</li>
+</ul>
+<h4>需要完成的工作</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>工作</th><th>负责人建议</th><th>说明</th></tr></thead><tbody>
+<tr><td>组件清单确认</td><td>组件库负责人</td><td>分类、组件名称、状态</td></tr>
+<tr><td>组件库链接确认</td><td>组件库负责人</td><td>已代码化组件对应链接</td></tr>
+<tr><td>贴图补全</td><td>组件库负责人/视觉</td><td>未代码化组件对应图片</td></tr>
+<tr><td>页面体验确认</td><td>组件库负责人</td><td>导航定位、右侧展示是否符合预期</td></tr>
+<tr><td>前端落地</td><td>郭伟 + Codex</td><td>左侧导航、右侧 iframe/图片展示、定位逻辑</td></tr>
+</tbody></table></div>
+<h4>当前风险</h4>
+<ul>
+<li>未代码化组件贴图可能缺失</li>
+<li>JDH 组件库页面可能有顶部/侧边导航，需要做展示裁切或容器处理</li>
+<li>内容量大，必须依赖表格化资源输入</li>
+</ul>
+<hr>
+<h3>4.6 用户洞察页面</h3>
+<h4>页面作用</h4>
+<p>作为用户研究、体验分析、调研报告等内容的入口。</p>
+<h4>需要完成的工作</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>工作</th><th>负责人建议</th><th>说明</th></tr></thead><tbody>
+<tr><td>内容范围确认</td><td>用户研究负责人</td><td>一期是否上线完整内容</td></tr>
+<tr><td>文档链接补全</td><td>用户研究负责人</td><td>对应 JoySpace/报告链接</td></tr>
+<tr><td>页面优先级确认</td><td>项目负责人</td><td>一期做完整还是占位</td></tr>
+<tr><td>前端落地</td><td>郭伟 + Codex</td><td>页面入口和基础展示</td></tr>
+</tbody></table></div>
+<h4>当前风险</h4>
+<ul>
+<li>内容可能还未整理完成</li>
+<li>如果不是 P0，可先做入口占位，避免影响主线上线</li>
+</ul>
+<hr>
+<h2>5. 建议分工</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>角色</th><th>负责内容</th><th>不建议承担</th></tr></thead><tbody>
+<tr><td>郭伟</td><td>前端搭建、Codex 实现、页面整合、样式还原、链接接入</td><td>不独自承担所有内容准确性、权限配置、视觉终稿</td></tr>
+<tr><td>视觉同学 A</td><td>首页视觉方向、主视觉、整体视觉风格</td><td>不直接大范围改代码</td></tr>
+<tr><td>视觉同学 B</td><td>Gen UI 页面视觉、能力卡片、工作原理视觉</td><td>不直接大范围改代码</td></tr>
+<tr><td>Gen UI 负责人</td><td>Gen UI 文案、下载包、使用手册、二维码、能力数据</td><td>不把缺失内容默认交给前端补</td></tr>
+<tr><td>组件库负责人</td><td>组件分类、链接、贴图、代码化状态</td><td>不只提需求不给资源</td></tr>
+<tr><td>设计规范负责人</td><td>规范分类、JoySpace 链接、权限确认</td><td>不把权限问题交给前端兜底</td></tr>
+<tr><td>Skill 负责人</td><td>Skill 分类、简介、维护人、JoySpace 链接</td><td>不让前端自行编写最终内容</td></tr>
+<tr><td>老板/项目负责人</td><td>确认优先级、视觉方向、上线范围</td><td>不在未确认范围下持续追加 P0 需求</td></tr>
+</tbody></table></div>
+<hr>
+<h2>6. 建议优先级</h2>
+<h3>P0：一期必须完成</h3>
+<ul>
+<li>首页基础展示</li>
+<li>Gen UI 页面</li>
+<li>设计 Skill 列表</li>
+<li>设计规范入口和 JoySpace 透传</li>
+<li>组件库入口和资源映射</li>
+<li>基础导航和路由</li>
+</ul>
+<h3>P1：一期尽量完成</h3>
+<ul>
+<li>首页视觉精修</li>
+<li>Gen UI 视觉精修</li>
+<li>Skill 三级页面完善</li>
+<li>组件库未代码化贴图补全</li>
+<li>用户洞察基础页面</li>
+<li>部分移动端适配</li>
+</ul>
+<h3>P2：后续迭代</h3>
+<ul>
+<li>自动同步 JoySpace 数据</li>
+<li>搜索能力</li>
+<li>后台内容管理</li>
+<li>权限状态识别</li>
+<li>访问数据统计</li>
+<li>完整响应式适配</li>
+<li>动效和高级视觉表现</li>
+</ul>
+<hr>
+<h2>7. 资源交付要求</h2>
+<p>为了保证前端能够快速接入，建议所有模块按照统一表格交付资源。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>是否必填</th><th>说明</th></tr></thead><tbody>
+<tr><td>页面模块</td><td>必填</td><td>首页 / Gen UI / Skill / 设计规范 / 组件库 / 用户洞察</td></tr>
+<tr><td>一级分类</td><td>必填</td><td>用于左侧导航或筛选</td></tr>
+<tr><td>二级分类</td><td>可选</td><td>用于定位标签或子分组</td></tr>
+<tr><td>名称</td><td>必填</td><td>卡片标题/导航名称</td></tr>
+<tr><td>简介</td><td>必填</td><td>页面展示文案</td></tr>
+<tr><td>状态</td><td>必填</td><td>已完成 / 待补充 / 待代码化 / 待上线</td></tr>
+<tr><td>JoySpace 链接</td><td>有则填</td><td>用于右侧文档透传</td></tr>
+<tr><td>组件库链接</td><td>有则填</td><td>用于组件库映射</td></tr>
+<tr><td>贴图/配图</td><td>有则填</td><td>未代码化内容或卡片图片</td></tr>
+<tr><td>维护人</td><td>必填</td><td>内容确认责任人</td></tr>
+<tr><td>更新时间</td><td>建议填</td><td>方便后续维护</td></tr>
+<tr><td>是否确认可上线</td><td>必填</td><td>避免未确认内容上线</td></tr>
+</tbody></table></div>
+<hr>
+<h2>8. 视觉统一原则</h2>
+<p>由于首页和 Gen UI 页面可能由不同视觉同学拆分设计，需要先建立统一视觉语言。</p>
+<h3>统一方向</h3>
+<p>整体视觉关键词：</p>
+<ul>
+<li>白底</li>
+<li>健康科技</li>
+<li>专业可信</li>
+<li>轻量高级</li>
+<li>克制渐变</li>
+<li>柔和环境色</li>
+<li>清晰信息层级</li>
+</ul>
+<h3>基础约束</h3>
+<p class="number-line">1. 页面主背景以白色或极浅灰为主</p>
+<p class="number-line">2. 渐变只作为局部氛围，不做大面积强渐变背景</p>
+<p class="number-line">3. 主色控制在健康绿、科技蓝、蓝紫范围内</p>
+<p class="number-line">4. 卡片统一白底、轻描边、轻阴影、圆角 16-24</p>
+<p class="number-line">5. icon 统一简单面性，不做复杂 3D</p>
+<p class="number-line">6. 标题有层级，但不能过大压画面</p>
+<p class="number-line">7. 首页和 Gen UI 需要像同一个产品，而不是两个不同网站</p>
+<hr>
+<h2>9. 关键风险</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>风险</th><th>表现</th><th>建议处理</th></tr></thead><tbody>
+<tr><td>需求持续扩张</td><td>页面越做越多，细节不断增加</td><td>明确 P0/P1/P2，不在一期无限扩展</td></tr>
+<tr><td>责任不清</td><td>内容不准、链接打不开都算到前端</td><td>各模块设内容负责人和确认人</td></tr>
+<tr><td>视觉割裂</td><td>首页和 Gen UI 风格不一致</td><td>先定视觉共识板，再分页面设计</td></tr>
+<tr><td>资源缺失</td><td>表格、图片、链接不完整</td><td>缺资源统一标记为“待补充”</td></tr>
+<tr><td>权限问题</td><td>JoySpace iframe 或扫码打不开</td><td>由文档负责人确认权限，前端提供原链接入口</td></tr>
+<tr><td>返工过多</td><td>老板/同事反复提口头意见</td><td>每轮评审后记录确认点和待调整点</td></tr>
+<tr><td>单人背锅</td><td>所有问题最后由搭建人承担</td><td>明确“前端负责接入，内容/视觉/权限由对应负责人确认”</td></tr>
+</tbody></table></div>
+<hr>
+<hr>
+<h2>10. 倒排时间节点规划（目标：7月10日完成上线部署）</h2>
+<h3>10.1 排期前提</h3>
+<p>当前项目按倒排期推进，目标是在 <strong>7月10日完成一期上线部署</strong>。因此一期不能继续按“完整理想状态”推进，而需要按“先上线、后完善”的方式控制范围。</p>
+<h3>核心原则</h3>
+<p class="number-line">1. <strong>7月10日以前只保障 P0 上线范围</strong></p>
+<p class="number-line">2. 页面视觉以“可上线、风格统一、无明显问题”为标准，不追求所有细节一次到位</p>
+<p class="number-line">3. 内容缺失的模块统一做占位或保留入口，不临时扩展成本</p>
+<p class="number-line">4. 所有资源、链接、权限必须有对应负责人确认</p>
+<p class="number-line">5. 7月9日后原则上不再新增大需求，只修阻塞上线的问题</p>
+<hr>
+<h3>10.2 总体节奏</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>日期</th><th>阶段目标</th><th>关键产出</th><th>负责人</th></tr></thead><tbody>
+<tr><td>7月7日</td><td>锁范围、拆责任、定视觉方向</td><td>P0/P1范围、模块负责人、首页/Gen UI视觉方向、资源缺口清单</td><td>项目负责人、郭伟、视觉同学、各模块负责人</td></tr>
+<tr><td>7月8日</td><td>内容补齐 + 视觉出稿 + 前端并行接入</td><td>首页视觉稿、Gen UI视觉稿、组件/规范/Skill资源表补齐、主要页面接入</td><td>视觉同学、各模块负责人、郭伟 + Codex</td></tr>
+<tr><td>7月9日</td><td>整体联调 + 模块验收</td><td>P0页面基本完成、链接/权限验证、问题清单收敛、上线版本冻结</td><td>郭伟、各模块负责人、老板/项目负责人</td></tr>
+<tr><td>7月10日</td><td>部署上线 + 最终验收</td><td>上线部署、线上访问验证、遗留问题记录、P1/P2后续计划</td><td>郭伟、部署负责人、项目负责人</td></tr>
+</tbody></table></div>
+<hr>
+<h3>10.3 每日详细安排</h3>
+<h3>7月7日：锁定范围与责任</h3>
+<h4>当天目标</h4>
+<p>把项目从“边做边加”切换成“倒排上线模式”，明确哪些必须做，哪些先占位。</p>
+<h4>必须完成</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>工作内容</th><th>产出</th></tr></thead><tbody>
+<tr><td>上午</td><td>确认一期 P0 范围</td><td>P0 页面清单</td></tr>
+<tr><td>上午</td><td>确认各模块负责人</td><td>责任人表</td></tr>
+<tr><td>下午</td><td>首页和 Gen UI 视觉方向拆分</td><td>视觉同学分工</td></tr>
+<tr><td>下午</td><td>确认统一视觉原则</td><td>视觉共识：白底、健康科技、轻量卡片、克制渐变</td></tr>
+<tr><td>晚上前</td><td>梳理资源缺口</td><td>缺失链接、缺失贴图、权限问题、待确认文案清单</td></tr>
+</tbody></table></div>
+<h4>7月7日截止后需要冻结</h4>
+<ul>
+<li>一期必须上线页面范围</li>
+<li>页面主导航结构</li>
+<li>首页和 Gen UI 的基础内容方向</li>
+<li>组件库、设计规范、Skill 的接入方式</li>
+</ul>
+<hr>
+<h3>7月8日：视觉和内容并行推进</h3>
+<h4>当天目标</h4>
+<p>视觉同学输出首页和 Gen UI 方向稿，各模块负责人补齐资源，前端同步接入。</p>
+<h4>必须完成</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>模块</th><th>工作内容</th><th>交付要求</th></tr></thead><tbody>
+<tr><td>首页</td><td>输出首页视觉方向</td><td>至少完成首屏和主要模块样式方向</td></tr>
+<tr><td>Gen UI</td><td>输出 Gen UI 页面视觉方向</td><td>至少完成首屏、能力卡片、工作原理模块</td></tr>
+<tr><td>组件库</td><td>补齐组件表格</td><td>分类、组件名称、代码化状态、组件库链接、未代码化贴图</td></tr>
+<tr><td>设计规范</td><td>补齐规范表格</td><td>分类、规范名称、JoySpace链接、权限确认</td></tr>
+<tr><td>Skill</td><td>补齐 Skill 表格</td><td>分类、名称、简介、维护人、JoySpace链接、配图</td></tr>
+<tr><td>前端</td><td>接入 P0 页面</td><td>首页、Gen UI、组件库、设计规范、Skill 基本可访问</td></tr>
+</tbody></table></div>
+<h4>7月8日晚上的检查点</h4>
+<p>需要确认：</p>
+<p class="number-line">1. 首页视觉方向是否可继续落地</p>
+<p class="number-line">2. Gen UI 视觉方向是否可继续落地</p>
+<p class="number-line">3. P0 页面是否都能打开</p>
+<p class="number-line">4. 组件库/规范/Skill 是否已按资源表接入</p>
+<p class="number-line">5. 是否存在阻塞上线的问题</p>
+<hr>
+<h3>7月9日：联调、验收、冻结版本</h3>
+<h4>当天目标</h4>
+<p>不再大范围新增需求，集中处理上线阻塞问题。</p>
+<h4>必须完成</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>工作内容</th><th>验收标准</th></tr></thead><tbody>
+<tr><td>首页整体检查</td><td>首屏、模块入口、基础视觉无明显问题</td></tr>
+<tr><td>Gen UI 页面检查</td><td>内容准确、按钮/手册/下载入口可访问</td></tr>
+<tr><td>组件库检查</td><td>左侧导航可用，右侧内容可展示，缺失资源有占位</td></tr>
+<tr><td>设计规范检查</td><td>JoySpace文档可通过原链接访问，iframe透传有兜底</td></tr>
+<tr><td>Skill 页面检查</td><td>分类、标题、维护人、详情入口可用</td></tr>
+<tr><td>全站导航检查</td><td>首页、Gen UI、Skill、设计规范、组件库之间可正常跳转</td></tr>
+<tr><td>权限/链接检查</td><td>关键链接可访问，不可访问的明确标注原因</td></tr>
+<tr><td>上线问题清单</td><td>只保留上线阻塞问题，非阻塞进入 P1/P2</td></tr>
+</tbody></table></div>
+<h4>7月9日版本冻结原则</h4>
+<p>7月9日晚上后，原则上只处理：</p>
+<ul>
+<li>页面打不开</li>
+<li>路由错误</li>
+<li>关键链接错误</li>
+<li>明显视觉事故</li>
+<li>老板明确指出的 P0 阻塞问题</li>
+</ul>
+<p>不再处理：</p>
+<ul>
+<li>新增页面</li>
+<li>新增复杂动效</li>
+<li>大范围视觉重做</li>
+<li>大批量内容重构</li>
+<li>非核心模块精修</li>
+</ul>
+<hr>
+<h3>7月10日：上线部署与最终验收</h3>
+<h4>当天目标</h4>
+<p>完成部署上线，并验证线上版本可访问。</p>
+<h4>必须完成</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>工作内容</th><th>产出</th></tr></thead><tbody>
+<tr><td>上午</td><td>最终构建和部署</td><td>可访问的线上地址</td></tr>
+<tr><td>上午</td><td>线上页面冒烟测试</td><td>首页、Gen UI、组件库、设计规范、Skill 可访问</td></tr>
+<tr><td>中午前</td><td>关键链接验证</td><td>JoySpace、组件库、下载包、原链接入口</td></tr>
+<tr><td>下午</td><td>老板/项目负责人验收</td><td>一期上线确认</td></tr>
+<tr><td>下午</td><td>记录遗留问题</td><td>P1/P2 后续优化清单</td></tr>
+</tbody></table></div>
+<h4>上线验收标准</h4>
+<p>一期上线不以“所有内容完全最终态”为标准，而以以下标准判断：</p>
+<p class="number-line">1. 网站能稳定打开</p>
+<p class="number-line">2. P0 页面都能访问</p>
+<p class="number-line">3. 首页和 Gen UI 视觉无明显割裂</p>
+<p class="number-line">4. 关键入口和链接可用</p>
+<p class="number-line">5. 缺失内容有明确占位或说明</p>
+<p class="number-line">6. 各模块负责人已确认对应内容</p>
+<p class="number-line">7. 遗留问题已记录为后续迭代</p>
+<hr>
+<h3>10.4 倒排期下的责任边界</h3>
+<p>为了保证 7月10日上线，需要明确以下边界：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>问题类型</th><th>责任归属</th><th>说明</th></tr></thead><tbody>
+<tr><td>页面实现问题</td><td>郭伟 + Codex</td><td>页面打不开、样式错误、跳转错误</td></tr>
+<tr><td>首页视觉方向</td><td>视觉负责人</td><td>视觉方向、主视觉、模块样式</td></tr>
+<tr><td>Gen UI 视觉方向</td><td>视觉负责人</td><td>首屏、能力卡片、工作原理样式</td></tr>
+<tr><td>文案准确性</td><td>各模块内容负责人</td><td>前端不自行承担最终文案准确性</td></tr>
+<tr><td>JoySpace 权限</td><td>文档负责人</td><td>前端只做入口和透传，不负责权限配置</td></tr>
+<tr><td>组件库链接</td><td>组件库负责人</td><td>链接错误需由资源负责人确认</td></tr>
+<tr><td>Skill 信息</td><td>Skill 负责人</td><td>名称、简介、维护人、链接需确认</td></tr>
+<tr><td>上线范围变化</td><td>项目负责人/老板</td><td>新增需求需判断是否影响 7月10日上线</td></tr>
+</tbody></table></div>
+<hr>
+<h3>10.5 7月10日前不建议新增的事项</h3>
+<p>为了避免上线延期，以下事项建议放入 P1/P2：</p>
+<ul>
+<li>新增后台管理能力</li>
+<li>自动同步 JoySpace 内容</li>
+<li>全站搜索</li>
+<li>大范围动效设计</li>
+<li>复杂 3D 主视觉</li>
+<li>所有三级页面完全精修</li>
+<li>全量移动端深度适配</li>
+<li>重新设计组件库整体交互</li>
+<li>重新设计设计规范内容结构</li>
+<li>非 P0 页面完整内容填充</li>
+</ul>
+<hr>
+<h3>10.6 每天需要同步的项目状态</h3>
+<p>建议每天至少同步一次以下信息：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>模块</th><th>当前状态</th><th>缺失项</th><th>是否阻塞上线</th><th>负责人</th><th>截止时间</th></tr></thead><tbody>
+<tr><td>首页</td><td>设计中/接入中/待验收</td><td>主视觉/文案/样式</td><td>是/否</td><td>视觉负责人</td><td>7月8日</td></tr>
+<tr><td>Gen UI</td><td>设计中/接入中/待验收</td><td>使用手册/下载包/二维码</td><td>是/否</td><td>Gen UI负责人</td><td>7月8日</td></tr>
+<tr><td>组件库</td><td>接入中/待验收</td><td>链接/贴图/分类</td><td>是/否</td><td>组件负责人</td><td>7月8日</td></tr>
+<tr><td>设计规范</td><td>接入中/待验收</td><td>文档链接/权限</td><td>是/否</td><td>规范负责人</td><td>7月8日</td></tr>
+<tr><td>Skill</td><td>接入中/待验收</td><td>简介/链接/配图</td><td>是/否</td><td>Skill负责人</td><td>7月8日</td></tr>
+<tr><td>部署</td><td>未开始/准备中/完成</td><td>域名/权限/构建</td><td>是/否</td><td>部署负责人</td><td>7月10日</td></tr>
+</tbody></table></div>
+<hr>
+<h3>10.7 倒排期沟通话术</h3>
+<p>可以这样对团队说明：</p>
+<blockquote>现在项目已经进入 7月10日上线倒排期，一期需要优先保障 P0 页面可上线。</blockquote>
+<blockquote>7月7日需要锁定范围和负责人，7月8日完成视觉方向和资源补齐，7月9日进行联调验收并冻结版本，7月10日完成部署。</blockquote>
+<blockquote>7月9日后原则上不再新增大需求，只处理阻塞上线的问题。</blockquote>
+<blockquote>各模块内容、链接、权限需要对应负责人确认；我这边负责前端接入和页面落地。缺失内容会先做占位，并进入 P1/P2 后续优化。</blockquote>
+<h2>11. 建议推进节奏</h2>
+<h3>第一步：确认一期范围</h3>
+<p>明确哪些页面必须上线，哪些可以占位。</p>
+<h3>第二步：确认视觉方向</h3>
+<p>首页和 Gen UI 先出视觉方向稿，与老板对齐后再进入前端还原。</p>
+<h3>第三步：补齐资源表格</h3>
+<p>各模块负责人按统一字段补齐内容、链接、图片和维护人。</p>
+<h3>第四步：前端整合</h3>
+<p>由郭伟使用 Codex 统一落地页面结构、样式和资源接入。</p>
+<h3>第五步：模块负责人验收</h3>
+<p>每个模块由对应负责人确认：内容是否准确、链接是否可访问、展示是否符合预期。</p>
+<h3>第六步：统一上线验收</h3>
+<p>老板/项目负责人确认首页、Gen UI、组件库、设计规范、Skill 等 P0 页面是否达到一期上线标准。</p>
+<hr>
+<h2>12. 对外沟通建议</h2>
+<p>可以这样对团队说明：</p>
+<blockquote>目前 JDH Design Portal 已经不是单纯搭页面，而是涉及内容治理、视觉方向、资源链接、文档权限、组件映射和前端实现的综合项目。</blockquote>
+<blockquote>为了避免后期返工和责任不清，我建议按模块共建：我负责前端搭建和 Codex 落地；各模块负责人负责内容准确性、资源链接、文档权限和最终确认。</blockquote>
+<blockquote>首页和 Gen UI 视觉先由视觉同学输出方向稿；组件库、设计规范、Skill、用户洞察由对应负责人补齐表格和链接。</blockquote>
+<blockquote>没有负责人确认的内容，我这边只能做占位，不能作为最终上线内容。</blockquote>
+<blockquote>同时需要明确 P0/P1 范围，否则后续需求持续增加，会影响上线节奏。</blockquote>
+<hr>
+<h2>13. 当前最需要马上确认的事项</h2>
+<p class="number-line">1. 一期上线范围：哪些页面必须完成，哪些可以占位</p>
+<p class="number-line">2. 首页视觉负责人和交付时间</p>
+<p class="number-line">3. Gen UI 视觉负责人和交付时间</p>
+<p class="number-line">4. 各模块内容负责人</p>
+<p class="number-line">5. 组件库资源表是否最终确认</p>
+<p class="number-line">6. 设计规范 JoySpace 文档权限是否可访问</p>
+<p class="number-line">7. Skill 的 JoySpace 链接、简介、配图是否需要补齐</p>
+<p class="number-line">8. 用户洞察一期是否上线完整内容</p>
+<p class="number-line">9. 老板最终评审时间</p>
+<p class="number-line">10. 谁负责最终上线确认</p></article></main>
+</body>
+</html>

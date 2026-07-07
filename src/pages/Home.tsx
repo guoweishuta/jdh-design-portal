@@ -1,58 +1,144 @@
 import {
   ArrowRight,
-  BarChart3,
-  Blocks,
   Bot,
-  Brain,
-  Box,
+  Boxes,
   Brush,
-  Grid3X3,
-  Layers,
+  Component,
+  FileDown,
+  FileStack,
+  GalleryHorizontalEnd,
+  GitCompareArrows,
+  Image,
+  MessageSquareText,
   Palette,
-  SearchCheck,
+  Share2,
+  ShieldCheck,
+  Smartphone,
   Sparkles,
-  Star,
-  TextCursorInput,
+  Stethoscope,
   Type,
+  WandSparkles,
 } from 'lucide-react'
 import { Button } from '../components/Button'
-import { Tag } from '../components/Tag'
-import { genUIStats } from '../data/genui'
-import { guidelineHighlights, homeHero, researchHighlights, skillHighlights } from '../data/home'
-
-const skillIcons = {
-  chart: Layers,
-  palette: Palette,
-  text: TextCursorInput,
-  bars: BarChart3,
-  blocks: Blocks,
-  gear: SearchCheck,
-}
+import { genUIIntro, genUIStats } from '../data/genui'
+import { homeHero, researchHighlights } from '../data/home'
+import guidelineResources from '../data/guidelineResources.json'
+import { designSkills } from '../data/skills'
 
 const guidelineIcons = {
-  brain: Brain,
+  brain: Palette,
   type: Type,
-  star: Star,
+  star: Sparkles,
   bot: Bot,
 }
 
+type GuidelineResource = {
+  id: string
+  category: string
+  subcategory: string
+  name: string
+  status: string
+  href: string
+  sourceTitle: string
+}
+
+const guidelineHomeMeta = {
+  '颜色规范': {
+    tone: 'lavender',
+    icon: 'brain',
+    description: '色彩体系与应用规范',
+    fallbackDetail: '品牌色 / 中性色 / 语义色',
+  },
+  'IP形象规范': {
+    tone: 'pink',
+    icon: 'bot',
+    description: 'IP 形象与使用规范',
+    fallbackDetail: '形象延展 / 场景应用',
+  },
+  'icon规范': {
+    tone: 'warm',
+    icon: 'star',
+    description: '图标风格与使用规范',
+    fallbackDetail: '线性 icon / 面性 icon',
+  },
+} as const
+
+const guidelineCategoryGroups = (guidelineResources as GuidelineResource[]).reduce<GuidelineResource[][]>((groups, item) => {
+  const existingGroup = groups.find((group) => group[0]?.category === item.category)
+
+  if (existingGroup) {
+    existingGroup.push(item)
+  } else {
+    groups.push([item])
+  }
+
+  return groups
+}, [])
+
+const homeGuidelines = guidelineCategoryGroups.map((group) => {
+  const firstItem = group[0]
+  const meta = guidelineHomeMeta[firstItem.category as keyof typeof guidelineHomeMeta] ?? guidelineHomeMeta['颜色规范']
+  const subcategoryDetail = group
+    .map((item) => item.subcategory)
+    .filter((subcategory) => subcategory && subcategory !== '无')
+    .join(' / ')
+
+  return {
+    ...meta,
+    title: firstItem.category,
+    detail: subcategoryDetail || meta.fallbackDetail,
+    href: `/guidelines#guideline-resource-${firstItem.id}`,
+  }
+})
+
 const genStatIcons = {
-  layers: Brush,
-  palette: Palette,
-  type: Type,
-  box: Box,
-  'bar-chart': BarChart3,
-  grid: Grid3X3,
+  components: Component,
+  pages: FileStack,
+  skill: WandSparkles,
+  assets: Boxes,
+  research: Sparkles,
+  quality: ShieldCheck,
+}
+
+const skillHomeIcons = {
+  fileDown: FileDown,
+  brush: Brush,
+  gallery: GalleryHorizontalEnd,
+  image: Image,
+  message: MessageSquareText,
+  share: Share2,
+  stethoscope: Stethoscope,
+  compare: GitCompareArrows,
+  smartphone: Smartphone,
 }
 
 export function Home() {
+  const heroTitleLines = ['Designing', 'Future Health', 'Experiences']
+
   return (
     <>
       <section className="home-shell hero-shell">
         <div className="source-badge">参考 Open Design</div>
         <div className="hero-grid">
-          <div>
-            <h1>{homeHero.title}</h1>
+          <div className="hero-copy">
+            <p className="hero-eyebrow">{homeHero.eyebrow}</p>
+            <h1 className="hero-title" aria-label={homeHero.title}>
+              {heroTitleLines.map((line, index) => {
+                const titleLineClass = [
+                  'hero-title-line',
+                  index === 1 ? 'hero-title-line-accent' : '',
+                  index === 2 ? 'hero-title-line-bottom' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ')
+
+                return (
+                  <span className={titleLineClass} key={line}>
+                    {line}
+                  </span>
+                )
+              })}
+            </h1>
             <p className="hero-lede">{homeHero.description}</p>
           </div>
           <div className="hero-art" aria-label="JDH Design 主视觉">
@@ -62,19 +148,19 @@ export function Home() {
       </section>
 
       <section className="home-shell gen-ui-block">
-        <div className="source-badge">参考 UUPM</div>
+        <div className="source-badge">{genUIIntro.kicker}</div>
         <div className="center-heading gen-ui-heading">
           <h2>
-            <span>UI UX Pro Max</span>
-            <strong>设计智能</strong>
+            <span>{genUIIntro.titlePrefix}</span>
+            <strong>{genUIIntro.titleStrong}</strong>
           </h2>
-          <p>可搜索的 UI 样式、配色方案、字体搭配、图表类型和用户体验指南数据库。借助人工智能驱动的设计建议，构建美观的界面。</p>
+          <p>{genUIIntro.description}</p>
           <div className="actions-row gen-ui-actions">
             <Button href="/gen-ui">
-              工作原理
+              进入 Gen UI
             </Button>
             <Button href="/gen-ui#workflow" variant="secondary">
-              查看演示
+              查看应用手册
             </Button>
           </div>
         </div>
@@ -82,10 +168,11 @@ export function Home() {
           {genUIStats.map((stat) => {
             const Icon = genStatIcons[stat.icon as keyof typeof genStatIcons]
             return (
-              <article className="card stat-card" key={stat.label}>
+              <article className={stat.meta ? 'card stat-card is-upcoming' : 'card stat-card'} key={stat.label}>
                 <Icon size={26} />
                 <strong>{stat.value}</strong>
                 <span>{stat.label}</span>
+                {'meta' in stat && stat.meta ? <em>{stat.meta}</em> : null}
               </article>
             )
           })}
@@ -101,21 +188,20 @@ export function Home() {
           </div>
         </div>
         <div className="skill-home-grid">
-          {skillHighlights.map((skill) => {
-            const Icon = skillIcons[skill.icon as keyof typeof skillIcons]
+          {designSkills.map((skill) => {
+            const Icon = skillHomeIcons[skill.icon as keyof typeof skillHomeIcons] ?? WandSparkles
             return (
-              <article className="card skill-home-card" key={skill.title}>
-                <span className="card-icon">
-                  <Icon size={24} />
+              <a className={`card skill-home-card skill-home-card-${skill.accent}`} href={`/skills/${skill.id}`} key={skill.id}>
+                <span className="card-icon" aria-hidden="true">
+                  <Icon size={23} strokeWidth={2.15} />
                 </span>
                 <h3>{skill.title}</h3>
                 <p>{skill.description}</p>
-                <div className="tag-row">
-                  {skill.tags.map((tag) => (
-                    <Tag key={tag}>{tag}</Tag>
-                  ))}
-                </div>
-              </article>
+                <span className="skill-home-link" aria-label={`查看 ${skill.title}`}>
+                  查看详情
+                  <ArrowRight size={16} />
+                </span>
+              </a>
             )
           })}
         </div>
@@ -130,11 +216,13 @@ export function Home() {
           </div>
         </div>
         <div className="guideline-system-grid">
-          {guidelineHighlights.map((item) => {
+          {homeGuidelines.map((item) => {
             const Icon = guidelineIcons[item.icon as keyof typeof guidelineIcons]
             return (
               <a className={`guideline-system-card ${item.tone}`} href={item.href} key={item.title}>
-                <Icon size={34} strokeWidth={1.7} />
+                <span className={`guideline-icon guideline-icon-${item.icon}`} aria-hidden="true">
+                  <Icon size={30} strokeWidth={2.35} />
+                </span>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
                 <span>{item.detail}</span>

@@ -1,0 +1,18 @@
+{
+  "code": "jdhDesignPortal",
+  "name": "JDH设计门户",
+  "git": "https://github.com/guoweishuta/jdh-design-portal.git",
+  "outputPath": "dist",
+  "nodeVersion": "22.14.0",
+  "baseUrl": "",
+  "pre": {
+    "envType": 1,
+    "branch": "main",
+    "cmd": "npm install -g pnpm@10.12.1 && pnpm install --frozen-lockfile && pnpm build"
+  },
+  "prod": {
+    "envType": 2,
+    "branch": "main",
+    "cmd": "npm install -g pnpm@10.12.1 && pnpm install --frozen-lockfile && pnpm build"
+  }
+}
